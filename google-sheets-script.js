@@ -4,8 +4,6 @@
 
 var FOUNDER_EMAIL = 'elias.hashem.eh@gmail.com';
 var SHEET_NAME    = 'Submissions';
-var INVESTOR_PASS = 'investor2026';
-var INVESTOR_USER = 'skillbridge';
 var PLATFORM_URL  = 'https://app.skillbridgearabia.com';
 var INVESTOR_URL  = 'https://skillbridgearabia.com/investor';
 
@@ -65,7 +63,7 @@ function sendAutoReply(data) {
   if (!data.email) return;
   var firstName   = data.name ? data.name.split(' ')[0] : 'there';
   var inv         = isInvestor(data);
-  var subject     = inv ? 'Your SkillBridge Arabia investor access' : 'We received your message — SkillBridge Arabia';
+  var subject     = inv ? 'We received your investor access request — SkillBridge Arabia' : 'We received your message — SkillBridge Arabia';
 
   var headerHtml =
     '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;background:#F5F2EC;margin:0;padding:0">' +
@@ -81,29 +79,9 @@ function sendAutoReply(data) {
 
   var bodyHtml = '';
   if (inv) {
-    var credsHtml =
-      '<div style="margin:24px 0;padding:22px 24px;background:#FBF5E6;border:1px solid #D4B860;border-left:4px solid #B78A2A;border-radius:8px">' +
-      '<div style="font-size:12px;font-weight:700;color:#8C6315;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">YOUR INVESTOR ACCESS CREDENTIALS</div>' +
-      '<table style="width:100%;border-collapse:collapse">' +
-      '<tr>' +
-      '<td style="padding:10px 14px;background:#ffffff;border:1px solid #D4B860;font-size:13px;font-weight:600;color:#3D3830;width:40%">Username</td>' +
-      '<td style="padding:10px 14px;background:#ffffff;border:1px solid #D4B860;font-size:15px;font-weight:700;color:#B78A2A;font-family:monospace">' + INVESTOR_USER + '</td>' +
-      '</tr>' +
-      '<tr>' +
-      '<td style="padding:10px 14px;background:#F3F0E8;border:1px solid #D4B860;font-size:13px;font-weight:600;color:#3D3830">Password</td>' +
-      '<td style="padding:10px 14px;background:#F3F0E8;border:1px solid #D4B860;font-size:15px;font-weight:700;color:#B78A2A;font-family:monospace">' + INVESTOR_PASS + '</td>' +
-      '</tr>' +
-      '</table>' +
-      '<div style="margin-top:14px;font-size:12px;color:#6B6560;line-height:1.6">' +
-      'Go to <a href="' + INVESTOR_URL + '" style="color:#B78A2A;font-weight:600">' + INVESTOR_URL + '</a> ' +
-      'and enter these credentials to access the full investor deck.' +
-      '</div>' +
-      '</div>';
-
     bodyHtml =
       '<p style="font-size:14px;color:#3D3830;line-height:1.8">Thank you for your interest in SkillBridge Arabia.</p>' +
-      '<p style="font-size:14px;color:#3D3830;line-height:1.8">Our seed round of <strong>SAR 375,000 for 15% equity</strong> is currently open. Here are your credentials to access the full investor deck:</p>' +
-      credsHtml +
+      '<p style="font-size:14px;color:#3D3830;line-height:1.8">We have received your investor access request. Investor materials are shared individually after a short introductory call — we will reply personally within <strong>24 hours</strong>. No credentials are sent automatically.</p>' +
       '<p style="font-size:14px;color:#3D3830;line-height:1.8">We are happy to arrange a call. Simply reply to this email.</p>';
   } else {
     bodyHtml =
@@ -111,7 +89,7 @@ function sendAutoReply(data) {
   }
 
   var footerHtml =
-    '<a href="' + PLATFORM_URL + '" style="display:inline-block;margin:8px 0 16px;padding:11px 26px;background:#B78A2A;color:#ffffff;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none">Try the live platform</a>' +
+    '<a href="' + PLATFORM_URL + '" style="display:inline-block;margin:8px 0 16px;padding:11px 26px;background:#B78A2A;color:#ffffff;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none">Try the pilot preview</a>' +
     '</div>' +
     '<div style="padding:18px 32px;background:#F5F2EC;border-top:1px solid #EAE6DC;font-size:11px;color:#A09890">' +
     '&copy; 2026 SkillBridge Arabia &middot; Riyadh, Saudi Arabia &middot; Vision 2030 Aligned' +
@@ -137,6 +115,6 @@ function notifyFounder(data) {
     'ROLE:    ' + (data.role    || '') + '\n' +
     'SOURCE:  ' + (data.source  || '') + '\n' +
     'MESSAGE: ' + (data.message || '') + '\n\n' +
-    (inv ? 'Credentials sent: ' + INVESTOR_USER + ' / ' + INVESTOR_PASS : '');
+    (inv ? 'Investor access requested — reply personally; no credentials are sent automatically.' : '');
   GmailApp.sendEmail(FOUNDER_EMAIL, subject, body, {name:'SkillBridge Arabia Forms'});
 }

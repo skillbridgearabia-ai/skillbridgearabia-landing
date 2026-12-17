@@ -267,244 +267,27 @@ footer{background:var(--dark);padding:32px 5% 22px}
       <div class="ask-item"><div class="ask-num">Mth 4/10</div><div class="ask-lbl">Break-even</div></div>
     </div>
     <div class="teaser-actions">
-      <button class="btn-unlock" onclick="showGate()">🔓 Access the full deck →</button>
-      <a href="https://app.skillbridgearabia.com" class="btn-try" target="_blank">Try the live platform →</a>
+      <a class="btn-unlock" href="mailto:hello@skillbridgearabia.com?subject=Investor%20access%20request%20%E2%80%94%20SkillBridge%20Arabia">✉️ Request investor access →</a>
+      <a href="https://app.skillbridgearabia.com" class="btn-try" target="_blank">Try the pilot preview →</a>
     </div>
     <div class="conf-notice">🔒 <span><strong>Confidential.</strong> This document is intended for accredited investors only. Do not distribute.</span></div>
   </div>
 </section>
 
-<!-- BLURRED PREVIEW + LOCK GATE -->
+<!-- REQUEST ACCESS -->
 <section id="preview">
-  <div class="preview-blur">
-    <div class="prev-grid">
-      <div class="prev-card"><div class="prev-num">$32.56B</div><div class="prev-lbl">Saudi F&B market 2026</div></div>
-      <div class="prev-card"><div class="prev-num">$67M</div><div class="prev-lbl">Serviceable market</div></div>
-      <div class="prev-card"><div class="prev-num">85%</div><div class="prev-lbl">Gross margin</div></div>
-      <div class="prev-card"><div class="prev-num">300</div><div class="prev-lbl">Target B2B clients Y3</div></div>
-    </div>
-  </div>
-  <div class="preview-lock" id="gate-overlay">
+  <div class="preview-lock" style="position:static">
     <div class="lock-box">
-      <div class="lock-icon">🔐</div>
+      <div class="lock-icon">✉️</div>
       <h3>Investor Access</h3>
-      <p>This deck is confidential. Enter your credentials to view the full financial projections, market analysis and investment details.</p>
-      <div class="lock-form">
-        <div class="lf-row">
-          <input type="email" id="gate-user" placeholder="Username" autocomplete="username">
-          <input type="password" id="gate-pass" placeholder="Password" autocomplete="current-password" onkeypress="if(event.key==='Enter')tryUnlock()">
-        </div>
-        <button class="btn-enter" onclick="tryUnlock()">Access investor deck →</button>
-        <div class="lock-err" id="gate-err">Incorrect credentials. Please contact us to request access.</div>
-      </div>
-      <div class="lock-note">
-        No credentials yet?
-        <a href="https://skillbridgearabia.com/#contact">Request access now</a>
-        and we will send them within 24 hours. Or go back to the
-        <a href="https://skillbridgearabia.com">main site</a>.
-      </div>
+      <p>Investor materials are shared individually after a short introductory call. There is no public password gate — email us and we will reply personally.</p>
+      <a class="btn-enter" style="display:inline-block;text-decoration:none" href="mailto:hello@skillbridgearabia.com?subject=Investor%20access%20request%20%E2%80%94%20SkillBridge%20Arabia">Request access by email →</a>
+      <div class="lock-note">Or go back to the <a href="https://skillbridgearabia.com">main site</a>.</div>
     </div>
   </div>
 </section>
 
-<!-- GATED CONTENT — hidden until unlocked -->
-<div id="gated">
-
-<!-- KPI STRIP -->
-<section id="kpis">
-  <div class="kpis-row">
-    <div class="kpi"><div class="kpi-num">$32.56B</div><div class="kpi-lbl">Saudi F&B market 2026</div></div>
-    <div class="kpi"><div class="kpi-num">850K</div><div class="kpi-lbl">F&B expat workers in KSA</div></div>
-    <div class="kpi"><div class="kpi-num">$67M</div><div class="kpi-lbl">Serviceable market</div></div>
-    <div class="kpi"><div class="kpi-num">Month 4/10</div><div class="kpi-lbl">Break-even (cash/loaded)</div></div>
-  </div>
-</section>
-
-<!-- PROBLEM -->
-<section id="problem">
-  <div class="container">
-    <div class="sec-tag">The Problem</div>
-    <span class="sec-rule"></span>
-    <h2 class="sec-h2">A broken system that costs everyone<br><em>SAR 1,500 at a time</em></h2>
-    <div class="pain-grid">
-      <div class="pain-card">
-        <div class="pain-who">Employers</div>
-        <h3>Unprepared workers from Day 1</h3>
-        <ul class="pain-list">
-          <li>2 to 4 weeks remedial onboarding per hire</li>
-          <li>Language barrier with every Saudi customer</li>
-          <li>40% turnover within 90 days for untrained staff</li>
-          <li>No way to verify skills before the worker arrives</li>
-        </ul>
-        <span class="pain-stat">SAR 1,500+ onboarding cost per hire</span>
-      </div>
-      <div class="pain-card">
-        <div class="pain-who">Workers</div>
-        <h3>No preparation, no leverage, no path</h3>
-        <ul class="pain-list">
-          <li>Arrive with no formal café or hospitality skills</li>
-          <li>Cannot speak Arabic or understand Saudi culture</li>
-          <li>No certification means lower starting wage</li>
-          <li>No career path without recognised credentials</li>
-        </ul>
-        <span class="pain-stat">Earn 50 to 100% less than certified peers</span>
-      </div>
-      <div class="pain-card">
-        <div class="pain-who">Agencies</div>
-        <h3>Failed placements destroy margins</h3>
-        <ul class="pain-list">
-          <li>Worker fails — agency pays to recruit again</li>
-          <li>No training product to differentiate on quality</li>
-          <li>Client complaints persist with every cohort</li>
-          <li>No quality assurance before submission</li>
-        </ul>
-        <span class="pain-stat">SAR 1,500 to 3,000 per failed placement</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FINANCIALS -->
-<section id="financials">
-  <div class="fin-inner">
-    <div class="sec-tag">Financial Projections</div>
-    <span class="sec-rule"></span>
-    <h2 class="sec-h2">Honest, dual-view financials.<br><em>Positive in both scenarios.</em></h2>
-    <div class="dual-grid">
-      <div>
-        <div class="fin-col-head fch-cash">Year 1 — Cash Basis (Founders Deferred)</div>
-        <table class="fin-table">
-          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
-          <tbody>
-            <tr><td class="metric">Revenue</td><td class="y1">SAR 825,000</td></tr>
-            <tr><td class="metric">Direct OpEx</td><td>SAR 124,000</td></tr>
-            <tr><td class="metric">Founder salaries</td><td class="highlight">SAR 0 (deferred)</td></tr>
-            <tr><td class="metric">EBITDA</td><td class="y1">SAR 701,000</td></tr>
-            <tr><td class="metric">EBITDA margin</td><td class="y1">85%</td></tr>
-            <tr><td class="metric">Break-even</td><td class="y1">Month 4</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <div class="fin-col-head fch-loaded">Year 1 — Fully Loaded (Market Rate Salaries)</div>
-        <table class="fin-table">
-          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
-          <tbody>
-            <tr><td class="metric">Revenue</td><td>SAR 825,000</td></tr>
-            <tr><td class="metric">Direct OpEx</td><td>SAR 124,000</td></tr>
-            <tr><td class="metric">Founder salaries</td><td class="terra-val">SAR 450,000 (market)</td></tr>
-            <tr><td class="metric">EBITDA</td><td class="highlight">SAR 251,000</td></tr>
-            <tr><td class="metric">EBITDA margin</td><td class="highlight">30%</td></tr>
-            <tr><td class="metric">Break-even</td><td>Month 10</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="fin-note"><strong>Note:</strong> Most seed-stage SaaS companies show negative EBITDA when fully loaded. Positive SAR 251,000 at market rates demonstrates genuine unit economics — a Low-CAC channel distribution model that works. Founder salaries will be drawn from Year 2 revenue as B2B contracts scale.</div>
-    <div class="sec-tag" style="margin-top:40px">Three-Year Projection</div>
-    <table class="proj-table">
-      <thead><tr><th>Metric</th><th class="gold-h">Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead>
-      <tbody>
-        <tr><td class="metric">Workers trained</td><td class="y1">1,000</td><td>5,000</td><td>15,000</td></tr>
-        <tr><td class="metric">B2B clients</td><td class="y1">30 <small style="color:#A09890">(~1% KSA cafés)</small></td><td>100</td><td>300 <small style="color:#A09890">(~7% KSA cafés)</small></td></tr>
-        <tr><td class="metric">Revenue (SAR)</td><td class="y1">825,000</td><td>3,750,000</td><td>11,250,000</td></tr>
-        <tr><td class="metric">EBITDA margin</td><td class="y1 highlight">85%</td><td class="highlight">78%</td><td class="highlight">72%</td></tr>
-        <tr><td class="metric">Pilot-to-contract rate</td><td class="y1">60% (min 50 workers/yr)</td><td>65%</td><td>70%</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- SUCCESSION TRAINING -->
-<section id="succession">
-  <div class="succ-inner">
-    <div class="sec-tag" style="color:rgba(255,255,255,.6)">The Key Insight</div>
-    <h2>Churn becomes revenue.<br>The Succession Training model.</h2>
-    <p>The subscription is paid per <strong>position</strong>, not per person. Saudi F&B turnover is 40% per quarter. Every time a worker leaves, the café needs a new certified replacement. <strong>High workforce turnover is not a churn risk — it is the engine of perpetual recurring revenue.</strong></p>
-  </div>
-</section>
-
-<!-- MOAT -->
-<section id="moat">
-  <div class="container">
-    <div class="sec-tag" style="color:var(--gold-m)">Unfair Advantages</div>
-    <span class="sec-rule"></span>
-    <h2 class="sec-h2" style="color:#fff">Three moats.<br><em>Hard to replicate.</em></h2>
-    <div class="moat-grid">
-      <div class="moat-card">
-        <span class="moat-icon">🇸🇦</span>
-        <div class="moat-title">Regulatory Lock-in</div>
-        <div class="moat-body">Saudi Arabia is moving toward mandatory hospitality certifications for all frontline F&B staff by 2027 under the Quality of Life Program. When compliance becomes mandatory, we stop being a nice-to-have and become a necessity.</div>
-        <span class="moat-tag">HRDF · TVTC · MHRSD aligned</span>
-      </div>
-      <div class="moat-card">
-        <span class="moat-icon">🌏</span>
-        <div class="moat-title">Origin Country Network</div>
-        <div class="moat-body">Exclusive agency partnerships in Dhaka, Mumbai and Kathmandu take years of trust to build. Once agencies standardise on SkillBridge, switching costs are high. 500K+ workers departing to GCC annually through our network.</div>
-        <span class="moat-tag">BD · IN · NP agency network confirmed</span>
-      </div>
-      <div class="moat-card">
-        <span class="moat-icon">🏆</span>
-        <div class="moat-title">Content Certification</div>
-        <div class="moat-body">SCA-aligned curriculum, SFDA compliance, MHRSD recognition — certification relationships take 6 to 12 months minimum. We are building them now. A competitor starts 12 months behind.</div>
-        <span class="moat-tag">SCA · SFDA · QR-verified credentials</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TRACTION -->
-<section id="traction">
-  <div class="container">
-    <div class="sec-tag">Traction</div>
-    <span class="sec-rule"></span>
-    <h2 class="sec-h2">Built and launching.<br><em>Not a concept.</em></h2>
-    <div class="trac-list" style="margin-top:36px">
-      <div class="trac-row"><div class="tc-done">✅</div><div class="trac-lbl">Live platform — app.skillbridgearabia.com — 4 certified tracks, AI coach, QR certificates</div><span class="tp tp-live">Live</span></div>
-      <div class="trac-row"><div class="tc-done">✅</div><div class="trac-lbl">AI video presenter — bilingual English and Arabic — 12-lesson barista track in production</div><span class="tp tp-act">Building</span></div>
-      <div class="trac-row"><div class="tc-done">✅</div><div class="trac-lbl">Agencies from Bangladesh, India and Nepal physically confirmed — pilot active</div><span class="tp tp-act">Active</span></div>
-      <div class="trac-row"><div class="tc-done">✅</div><div class="trac-lbl">Tech co-founder joining — product build underway</div><span class="tp tp-act">Active</span></div>
-      <div class="trac-row"><div class="tc-done">✅</div><div class="trac-lbl">TalentLMS platform subscribed and configured</div><span class="tp tp-live">Live</span></div>
-      <div class="trac-row"><div class="tc-wip">🔄</div><div class="trac-lbl">TVTC approval — Saudi government certification pathway initiated</div><span class="tp tp-wip">In progress</span></div>
-      <div class="trac-row"><div class="tc-wip">🔄</div><div class="trac-lbl">HRDF eligibility — government funding pathway identified</div><span class="tp tp-wip">In progress</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- THE ASK -->
-<section id="ask">
-  <div class="ask-inner">
-    <div class="sec-tag" style="color:var(--gold-m)">The Investment</div>
-    <h2 class="ask-headline">SAR 375,000.<br><em>15% equity.</em></h2>
-    <div class="alloc-list">
-      <div class="alloc-row"><div class="alloc-pct">40%</div><div class="alloc-detail"><div class="alloc-title">SAR 150,000 — Content production and AI video</div><div class="alloc-sub">All 12 lessons across 4 tracks, HeyGen Creator, Vimeo, training manager</div></div></div>
-      <div class="alloc-row"><div class="alloc-pct">25%</div><div class="alloc-detail"><div class="alloc-title">SAR 94,000 — Marketing and agency acquisition</div><div class="alloc-sub">LinkedIn outreach, agency pilot incentives, Gulfood presence, referral programme</div></div></div>
-      <div class="alloc-row"><div class="alloc-pct">20%</div><div class="alloc-detail"><div class="alloc-title">SAR 75,000 — Platform and technology</div><div class="alloc-sub">TalentLMS, employer dashboard API, certificate engine, mobile optimisation</div></div></div>
-      <div class="alloc-row"><div class="alloc-pct">15%</div><div class="alloc-detail"><div class="alloc-title">SAR 56,000 — Legal, operations, working capital</div><div class="alloc-sub">Lebanese entity operations, Saudi CR, TVTC application, corporate bank account</div></div></div>
-    </div>
-    <div class="milestone-row">
-      <div class="milestone"><div class="m-val">Month 4/10</div><div class="m-lbl">Break-even (cash/loaded)</div></div>
-      <div class="milestone"><div class="m-val">500</div><div class="m-lbl">Workers Year 1</div></div>
-      <div class="milestone"><div class="m-val">25</div><div class="m-lbl">B2B clients first 6 months</div></div>
-      <div class="milestone"><div class="m-val">8×–12×</div><div class="m-lbl">Year 3 ROI for investor</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT / REQUEST ACCESS -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="sec-tag">Request Access</div>
-    <span class="sec-rule"></span>
-    <h2 class="sec-h2" style="margin-bottom:10px">Interested in investing?</h2>
-    <p style="color:var(--ink-3);font-size:.92rem;margin-bottom:28px;font-weight:300;line-height:1.7">Fill in the contact form on our main page, select <strong>Investor</strong> as your role, and we will send your access credentials within 24 hours.</p>
-    <a href="https://skillbridgearabia.com/#contact" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:var(--gold);color:#fff;border-radius:var(--r);font-size:1rem;font-weight:600;text-decoration:none;transition:all .2s" onmouseover="this.style.background='var(--gold-h)'" onmouseout="this.style.background='var(--gold)'">Go to contact form →</a>
-    <p style="margin-top:16px;font-size:.85rem;color:var(--ink-3)">Or email us directly at <a href="mailto:hello@skillbridgearabia.com" style="color:var(--gold-h);font-weight:500">hello@skillbridgearabia.com</a></p>
-  </div>
-</section>
-
-
-</div><!-- end #gated -->
+<!-- Investor deck content removed from public page: shared individually on request. -->
 
 <footer>
   <div class="footer-in">
@@ -533,45 +316,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
   });
 });
-
-// ── Password gate ──────────────────────────────────────────────────────────
-const CORRECT_PASS = 'investor2026';
-let isUnlocked = false;
-
-function showGate() {
-  document.getElementById('preview').scrollIntoView({behavior:'smooth', block:'start'});
-  setTimeout(() => document.getElementById('gate-user').focus(), 600);
-}
-
-function tryUnlock() {
-  const user  = document.getElementById('gate-user').value.trim();
-  const pass  = document.getElementById('gate-pass').value.trim();
-  const err   = document.getElementById('gate-err');
-  err.style.display = 'none';
-
-  // Username: skillbridge (fixed). Password: investor2026
-  if (user.toLowerCase() !== 'skillbridge') {
-    err.textContent = 'Incorrect username. Check your access email for credentials.';
-    err.style.display = 'block';
-    return;
-  }
-  if (pass !== CORRECT_PASS) {
-    err.textContent = 'Incorrect password. Check your access email for credentials.';
-    err.style.display = 'block';
-    document.getElementById('gate-pass').value = '';
-    document.getElementById('gate-pass').focus();
-    return;
-  }
-
-  // Correct — unlock
-  isUnlocked = true;
-  document.getElementById('preview').style.display = 'none';
-  document.getElementById('gated').style.display = 'block';
-  showToast('Welcome. Full investor deck unlocked.', 'ok');
-  setTimeout(() => {
-    document.getElementById('kpis').scrollIntoView({behavior:'smooth', block:'start'});
-  }, 400);
-}
 
 // Nav
 let lastY = 0;
