@@ -2,6 +2,16 @@ const express = require('express');
 const path    = require('path');
 const app     = express();
 
+// Cache static assets so repeat visits load faster. HTML stays fresh.
+app.use((req, res, next) => {
+  if (/\.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?)$/i.test(req.path)) {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+  } else if (req.path === '/' || req.path.endsWith('.html')) {
+    res.setHeader('Cache-Control', 'public, max-age=300');
+  }
+  next();
+});
+
 app.get('/investor',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'investor.html')));
 app.get('/sitemap.xml', (req, res) => res.sendFile(path.join(__dirname, 'public', 'sitemap.xml')));
 app.get('/robots.txt',  (req, res) => res.sendFile(path.join(__dirname, 'public', 'robots.txt')));
