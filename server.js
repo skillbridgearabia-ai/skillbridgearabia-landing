@@ -13,8 +13,10 @@ app.use((req, res, next) => {
 });
 
 app.get('/investor',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'investor.html')));
+app.get('/privacy',     (req, res) => res.sendFile(path.join(__dirname, 'public', 'privacy.html')));
+app.get('/terms',       (req, res) => res.sendFile(path.join(__dirname, 'public', 'terms.html')));
 app.get('/sitemap.xml', (req, res) => res.sendFile(path.join(__dirname, 'public', 'sitemap.xml')));
-app.get('/robots.txt',  (req, res) => res.sendFile(path.join(__dirname, 'public', 'robots.txt')));
+app.get('/robots.txt',  (req, res) => res.sendFile(path.join(__dirname, 'public', 'robots.xml')));
 app.get('/',            (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
