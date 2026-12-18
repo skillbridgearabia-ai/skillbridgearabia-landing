@@ -11,12 +11,21 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     saveToSheet(data);
-    sendAutoReply(data);
-    notifyFounder(data);
+    try {
+      sendAutoReply(data);
+    } catch (replyErr) {
+      Logger.log('sendAutoReply failed: ' + replyErr.toString());
+    }
+    try {
+      notifyFounder(data);
+    } catch (notifyErr) {
+      Logger.log('notifyFounder failed: ' + notifyErr.toString());
+    }
     return ContentService
       .createTextOutput(JSON.stringify({status:'ok'}))
       .setMimeType(ContentService.MimeType.JSON);
   } catch(err) {
+    Logger.log('doPost failed: ' + err.toString());
     return ContentService
       .createTextOutput(JSON.stringify({status:'error',message:err.toString()}))
       .setMimeType(ContentService.MimeType.JSON);
@@ -92,7 +101,7 @@ function sendAutoReply(data) {
     '<a href="' + PLATFORM_URL + '" style="display:inline-block;margin:8px 0 16px;padding:11px 26px;background:#B78A2A;color:#ffffff;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none">Try the pilot preview</a>' +
     '</div>' +
     '<div style="padding:18px 32px;background:#F5F2EC;border-top:1px solid #EAE6DC;font-size:11px;color:#A09890">' +
-    '&copy; 2026 SkillBridge Arabia &middot; Riyadh, Saudi Arabia &middot; Vision 2030 Aligned' +
+    '&copy; 2026 SkillBridge Arabia &middot; Jeddah, Saudi Arabia &middot; Vision 2030 Aligned' +
     '</div></div></body></html>';
 
   var fullBody = headerHtml + bodyHtml + footerHtml;
@@ -117,4 +126,16 @@ function notifyFounder(data) {
     'MESSAGE: ' + (data.message || '') + '\n\n' +
     (inv ? 'Investor access requested — reply personally; no credentials are sent automatically.' : '');
   GmailApp.sendEmail(FOUNDER_EMAIL, subject, body, {name:'SkillBridge Arabia Forms'});
+}
+
+// Run this once manually in Apps Script to grant Gmail authorization.
+// Select testEmail in the function menu, then click Run.
+function testEmail() {
+  GmailApp.sendEmail(
+    FOUNDER_EMAIL,
+    'SkillBridge Arabia form email test',
+    'This is a test from the SkillBridge Arabia website form script. Gmail sending is authorized and working.',
+    {name: 'SkillBridge Arabia Forms'}
+  );
+  Logger.log('testEmail sent to ' + FOUNDER_EMAIL);
 }
